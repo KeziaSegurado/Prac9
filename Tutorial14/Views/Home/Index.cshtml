@@ -1,0 +1,41 @@
+﻿@{
+    ViewBag.Title = "Home Page";
+}
+
+<div class="jumbotron">
+    @if (!String.IsNullOrEmpty(ViewBag.Message))
+    {
+        <strong>@ViewBag.Message</strong>
+    }
+    else
+    {
+        <div class="text-center">
+            <h1>Social Club Membership Campaign!!</h1>
+            <p>This web interface alllows a prospective memeber to join a social club, switch club membership, and change memebership status as desired. All changes are stored in a database.</p>
+        </div>
+        <hr />
+    }
+</div>
+<div class="row">
+    <div class="col-md-4 text-center">
+        <h2>Register</h2>
+        <p>
+            When this button is clicked then a member's information will be inserted inot the database.
+        </p>
+        <p>@Html.ActionLink("New membership", "Insert", "Home", new { area = "" }, new { @class = "btn btn-primary" })</p>
+    </div>
+    <div class="col-md-4 text-center">
+        <h2>Update</h2>
+        <p>
+            When this button is clicked then a member's old information in the database will be replaced in the database.
+        </p>
+        <p>@Html.ActionLink("Update membership", "Update", "Home", new { area = "" }, new { @class = "btn btn-warning" })</p>
+    </div>
+    <div class="col-md-4 text-center">
+        <h2>Delete</h2>
+        <p>
+            When this button is clicked then a member's data will be deleted from a database.
+        </p>
+        <p>@Html.ActionLink("Terminate membership", "Delete", "Home", new { area = "" }, new { @class = "btn btn-danger" })</p>
+    </div>
+</div>
